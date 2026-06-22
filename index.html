@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VI & D Technologies | Premium Web Development</title>
+    <meta name="description" content="Professional website development powered by AI, modern design, and fast delivery. We build stunning websites for businesses worldwide.">
+    <meta name="keywords" content="web development, AI websites, premium web design, business websites, VI and D Technologies">
+    <meta property="og:title" content="VI & D Technologies | Premium Web Development">
+    <meta property="og:description" content="Build Stunning Websites That Grow Your Business.">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://vidtech.com" />
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS & Configuration -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        indigo: { 50: '#eef2ff', 100: '#e0e7ff', 500: '#6366f1', 600: '#4F46E5', 900: '#312e81' },
+                        purple: { 500: '#a855f7', 600: '#7C3AED' },
+                        cyan: { 500: '#06b6d4', 600: '#0891b2' },
+                        slate: { 50: '#F8FAFC', 900: '#0F172A' }
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'marquee': 'marquee 30s linear infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-100%)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #F8FAFC; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Glassmorphism Utilities */
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .glass-dark {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Scroll Reveal Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+
+        /* Fancy Gradient Meshes for Portfolio Placeholders */
+        .mesh-1 { background-color: #ff9900; background-image: radial-gradient(at 8% 90%, hsla(283,72%,68%,1) 0, transparent 58%), radial-gradient(at 89% 19%, hsla(211,88%,67%,1) 0, transparent 48%), radial-gradient(at 19% 19%, hsla(158,81%,74%,1) 0, transparent 49%); }
+        .mesh-2 { background-color: #06b6d4; background-image: radial-gradient(at 93% 84%, hsla(271,85%,68%,1) 0, transparent 49%), radial-gradient(at 15% 91%, hsla(335,84%,64%,1) 0, transparent 55%), radial-gradient(at 8% 18%, hsla(202,96%,62%,1) 0, transparent 49%); }
+        .mesh-3 { background-color: #7C3AED; background-image: radial-gradient(at 6% 16%, hsla(349,94%,66%,1) 0, transparent 59%), radial-gradient(at 96% 87%, hsla(202,96%,62%,1) 0, transparent 50%), radial-gradient(at 88% 9%, hsla(11,87%,65%,1) 0, transparent 51%); }
+        .mesh-4 { background-color: #10B981; background-image: radial-gradient(at 40% 20%, hsla(28,100%,74%,1) 0, transparent 50%), radial-gradient(at 80% 0%, hsla(189,100%,56%,1) 0, transparent 50%), radial-gradient(at 0% 50%, hsla(355,100%,93%,1) 0, transparent 50%); }
+
+        /* Interactive Card Glow */
+        .glow-card { position: relative; }
+        .glow-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            border-radius: inherit; padding: 2px;
+            background: linear-gradient(to right, #4F46E5, #7C3AED, #06B6D4);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor; mask-composite: exclude;
+            opacity: 0; transition: opacity 0.5s ease;
+        }
+        .glow-card:hover::before { opacity: 1; }
+
+        /* Hide scrollbar for tech stack */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased overflow-x-hidden selection:bg-indigo-500 selection:text-white">
+
+    <!-- Scroll Progress Bar -->
+    <div id="scrollProgress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-indigo-500 via-purple-500 to-cyan-500 z-[100] w-0 transition-all duration-150"></div>
+
+    <!-- Navigation -->
+    <header id="navbar" class="fixed w-full top-0 z-50 transition-all duration-300 bg-transparent py-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center glass rounded-2xl px-6 py-3 shadow-sm border border-white/40 transition-all">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2 group">
+                    <div class="bg-slate-900 p-2 rounded-xl group-hover:bg-indigo-600 transition-colors shadow-md">
+                        <i data-lucide="code-2" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <span class="font-display font-bold text-xl tracking-tight text-slate-900">VI & D Tech</span>
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#services" class="text-sm font-medium text-slate-600 hover:text-indigo-600 transition-colors">Services</a>
+                    <a href="#portfolio" class="text-sm font-medium text-slate-600 hover:text-indigo-600 transition-colors">Portfolio</a>
+                    <a href="#process" class="text-sm font-medium text-slate-600 hover:text-indigo-600 transition-colors">Process</a>
+                    <a href="#pricing" class="text-sm font-medium text-slate-600 hover:text-indigo-600 transition-colors">Pricing</a>
+                    <a href="#faq" class="text-sm font-medium text-slate-600 hover:text-indigo-600 transition-colors">FAQ</a>
+                </nav>
+
+                <!-- CTA & Mobile Toggle -->
+                <div class="flex items-center gap-4">
+                    <a href="#contact" class="hidden md:flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-slate-900 rounded-xl hover:bg-indigo-600 transition-all shadow-lg hover:shadow-indigo-500/30 hover:-translate-y-0.5">
+                        Get Started
+                    </a>
+                    <button id="mobileMenuBtn" class="md:hidden p-2 text-slate-600 hover:text-slate-900 bg-slate-100 rounded-lg">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="absolute top-full left-0 w-full px-4 hidden">
+            <div class="glass rounded-2xl mt-2 p-4 flex flex-col gap-4 shadow-xl border border-white/40">
+                <a href="#services" class="mobile-link text-base font-medium text-slate-700 hover:text-indigo-600 p-2 rounded-lg hover:bg-slate-50">Services</a>
+                <a href="#portfolio" class="mobile-link text-base font-medium text-slate-700 hover:text-indigo-600 p-2 rounded-lg hover:bg-slate-50">Portfolio</a>
+                <a href="#process" class="mobile-link text-base font-medium text-slate-700 hover:text-indigo-600 p-2 rounded-lg hover:bg-slate-50">Process</a>
+                <a href="#pricing" class="mobile-link text-base font-medium text-slate-700 hover:text-indigo-600 p-2 rounded-lg hover:bg-slate-50">Pricing</a>
+                <a href="#contact" class="w-full text-center px-5 py-3 text-sm font-bold text-white bg-indigo-600 rounded-xl hover:bg-indigo-700 shadow-lg mt-2">Get Started</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ================= HERO SECTION ================= -->
+        <section class="relative pt-40 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+            <!-- Animated Background Elements -->
+            <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+                <div class="absolute top-[10%] left-[15%] w-96 h-96 bg-indigo-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
+                <div class="absolute top-[10%] right-[15%] w-96 h-96 bg-purple-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
+                <div class="absolute bottom-[20%] left-[40%] w-96 h-96 bg-cyan-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-4000"></div>
+                <!-- Grid Pattern -->
+                <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PHBhdHRlcm4gaWQ9ImdyaWQiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdHRlcm4gaWQ9InNtYWxsR3JpZCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjEwIiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBkPSJNMTAgMEwwIDBMMCAxMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJyZ2JhKDAsMCwwLDAuMDMpIiBzdHJva2Utd2lkdGg9IjEiLz48L3BhdHRlcm4+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBmaWxsPSJ1cmwoI3NtYWxsR3JpZCkiLz48cGF0aCBkPSJNNDAgMEwwIDBMMCA0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJyZ2JhKDAsMCwwLDAuMDUpIiBzdHJva2Utd2lkdGg9IjEiLz48L3BhdHRlcm4+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZ3JpZCkiLz48L3N2Zz4=')] [mask-image:linear-gradient(to_bottom,white,transparent)]"></div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="flex flex-col lg:flex-row items-center gap-16">
+                    <!-- Left Content -->
+                    <div class="w-full lg:w-1/2 text-center lg:text-left reveal">
+                        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-50 border border-indigo-100 mb-6">
+                            <span class="flex h-2 w-2 rounded-full bg-indigo-600 animate-pulse"></span>
+                            <span class="text-sm font-semibold text-indigo-700 tracking-wide">Premium Web Agency</span>
+                        </div>
+                        <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-slate-900 leading-[1.1] mb-6">
+                            Build Stunning Websites That <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-cyan-500">Grow Your Business</span>
+                        </h1>
+                        <p class="text-lg sm:text-xl text-slate-600 mb-10 max-w-2xl mx-auto lg:mx-0 font-light leading-relaxed">
+                            Professional website development powered by AI, modern design, and fast delivery. We transform your digital presence into a powerful asset.
+                        </p>
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                            <a href="#contact" class="w-full sm:w-auto px-8 py-4 text-base font-bold text-white bg-slate-900 rounded-2xl hover:bg-indigo-600 hover:shadow-xl hover:shadow-indigo-500/30 transition-all duration-300 transform hover:-translate-y-1 flex items-center justify-center gap-2 group">
+                                Get Started
+                                <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                            </a>
+                            <a href="#portfolio" class="w-full sm:w-auto px-8 py-4 text-base font-bold text-slate-700 bg-white border border-slate-200 rounded-2xl hover:border-slate-300 hover:bg-slate-50 transition-all duration-300 flex items-center justify-center gap-2">
+                                <i data-lucide="layout" class="w-5 h-5 text-slate-400"></i>
+                                View Portfolio
+                            </a>
+                        </div>
+                        <div class="mt-10 flex items-center justify-center lg:justify-start gap-4 text-sm text-slate-500 font-medium">
+                            <div class="flex -space-x-2">
+                                <div class="w-8 h-8 rounded-full bg-blue-100 border-2 border-white flex items-center justify-center"><i data-lucide="user" class="w-4 h-4 text-blue-600"></i></div>
+                                <div class="w-8 h-8 rounded-full bg-emerald-100 border-2 border-white flex items-center justify-center"><i data-lucide="user" class="w-4 h-4 text-emerald-600"></i></div>
+                                <div class="w-8 h-8 rounded-full bg-purple-100 border-2 border-white flex items-center justify-center"><i data-lucide="user" class="w-4 h-4 text-purple-600"></i></div>
+                            </div>
+                            <p>Trusted by <span class="font-bold text-slate-900">500+</span> businesses</p>
+                        </div>
+                    </div>
+
+                    <!-- Right Graphic / Mockup -->
+                    <div class="w-full lg:w-1/2 relative reveal delay-200">
+                        <div class="relative w-full aspect-[4/3] max-w-lg mx-auto animate-float">
+                            <!-- Premium Browser Mockup -->
+                            <div class="absolute inset-0 bg-white rounded-2xl shadow-2xl shadow-slate-200/50 border border-slate-200 overflow-hidden flex flex-col z-20">
+                                <!-- Browser Header -->
+                                <div class="h-10 bg-slate-50 border-b border-slate-100 flex items-center px-4 gap-2">
+                                    <div class="flex gap-1.5">
+                                        <div class="w-3 h-3 rounded-full bg-rose-400"></div>
+                                        <div class="w-3 h-3 rounded-full bg-amber-400"></div>
+                                        <div class="w-3 h-3 rounded-full bg-emerald-400"></div>
+                                    </div>
+                                    <div class="mx-auto w-1/2 h-5 bg-white rounded-md border border-slate-200 flex items-center px-2">
+                                        <i data-lucide="lock" class="w-3 h-3 text-slate-300 mr-2"></i>
+                                        <div class="w-full h-2 bg-slate-100 rounded-full"></div>
+                                    </div>
+                                </div>
+                                <!-- Browser Content Area (Abstract UI) -->
+                                <div class="flex-1 bg-slate-50 p-4 flex flex-col gap-4 relative overflow-hidden">
+                                    <div class="absolute -right-10 -top-10 w-32 h-32 bg-indigo-500 rounded-full mix-blend-multiply filter blur-2xl opacity-40"></div>
+                                    <div class="absolute -left-10 bottom-0 w-32 h-32 bg-cyan-500 rounded-full mix-blend-multiply filter blur-2xl opacity-40"></div>
+                                    
+                                    <!-- UI Elements -->
+                                    <div class="h-24 w-full bg-white rounded-xl shadow-sm border border-slate-100 p-4 flex gap-4">
+                                        <div class="w-16 h-full bg-indigo-50 rounded-lg"></div>
+                                        <div class="flex-1 flex flex-col justify-center gap-2">
+                                            <div class="w-3/4 h-3 bg-slate-200 rounded-full"></div>
+                                            <div class="w-1/2 h-3 bg-slate-100 rounded-full"></div>
+                                        </div>
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-4 flex-1">
+                                        <div class="bg-white rounded-xl shadow-sm border border-slate-100 p-4 flex flex-col justify-between">
+                                            <div class="w-8 h-8 rounded-full bg-cyan-50 flex items-center justify-center mb-2">
+                                                <i data-lucide="bar-chart-3" class="w-4 h-4 text-cyan-600"></i>
+                                            </div>
+                                            <div class="w-full h-2 bg-slate-100 rounded-full mt-auto"></div>
+                                            <div class="w-2/3 h-2 bg-slate-200 rounded-full mt-2"></div>
+                                        </div>
+                                        <div class="bg-indigo-600 rounded-xl shadow-sm border border-indigo-500 p-4 flex flex-col justify-between relative overflow-hidden">
+                                            <div class="absolute right-0 top-0 w-16 h-16 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2"></div>
+                                            <div class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center mb-2">
+                                                <i data-lucide="zap" class="w-4 h-4 text-white"></i>
+                                            </div>
+                                            <div class="w-full h-2 bg-indigo-400 rounded-full mt-auto"></div>
+                                            <div class="w-2/3 h-2 bg-indigo-300 rounded-full mt-2"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Floating Badge 1 -->
+                            <div class="absolute -left-8 top-1/4 glass rounded-xl p-3 flex items-center gap-3 z-30 shadow-lg border border-white/60 animate-[float_5s_ease-in-out_infinite_reverse]">
+                                <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center">
+                                    <i data-lucide="check" class="w-5 h-5 text-green-600"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-slate-500 font-medium">Performance</div>
+                                    <div class="text-sm font-bold text-slate-900">100/100</div>
+                                </div>
+                            </div>
+
+                            <!-- Floating Badge 2 -->
+                            <div class="absolute -right-6 bottom-1/4 glass rounded-xl p-3 flex items-center gap-3 z-30 shadow-lg border border-white/60 animate-[float_4s_ease-in-out_infinite]">
+                                <div class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center">
+                                    <i data-lucide="rocket" class="w-5 h-5 text-purple-600"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-slate-500 font-medium">Deployed</div>
+                                    <div class="text-sm font-bold text-slate-900">in Secs</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= STATS SECTION ================= -->
+        <section class="py-10 border-y border-slate-200 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 divide-x divide-slate-100">
+                    <div class="text-center reveal">
+                        <div class="font-display text-4xl lg:text-5xl font-bold text-slate-900 mb-2 flex justify-center">
+                            <span class="counter" data-target="100">0</span>+
+                        </div>
+                        <div class="text-sm font-medium text-slate-500 uppercase tracking-wider">Projects Completed</div>
+                    </div>
+                    <div class="text-center reveal delay-100">
+                        <div class="font-display text-4xl lg:text-5xl font-bold text-slate-900 mb-2 flex justify-center">
+                            <span class="counter" data-target="98">0</span>%
+                        </div>
+                        <div class="text-sm font-medium text-slate-500 uppercase tracking-wider">Happy Clients</div>
+                    </div>
+                    <div class="text-center reveal delay-200">
+                        <div class="font-display text-4xl lg:text-5xl font-bold text-slate-900 mb-2 flex justify-center">
+                            <span class="counter" data-target="5">0</span><span class="text-2xl mt-auto pb-1 ml-1">Days</span>
+                        </div>
+                        <div class="text-sm font-medium text-slate-500 uppercase tracking-wider">Avg Delivery</div>
+                    </div>
+                    <div class="text-center reveal delay-300">
+                        <div class="font-display text-4xl lg:text-5xl font-bold text-slate-900 mb-2 flex justify-center">
+                            24/7
+                        </div>
+                        <div class="text-sm font-medium text-slate-500 uppercase tracking-wider">Support</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SERVICES SECTION ================= -->
+        <section id="services" class="py-24 bg-slate-50 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                    <h2 class="text-indigo-600 font-semibold tracking-wide uppercase text-sm mb-3">Our Expertise</h2>
+                    <h3 class="font-display text-3xl md:text-4xl font-bold text-slate-900 mb-4">Everything you need to succeed online</h3>
+                    <p class="text-slate-600 text-lg">We craft tailored digital solutions for every industry, ensuring your business stands out and converts visitors into customers.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    <!-- Service Card -->
+                    <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300 group glow-card reveal">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <i data-lucide="layout-template" class="w-6 h-6 text-indigo-600"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-900 mb-2">Website Design</h4>
+                        <p class="text-slate-500 text-sm">Stunning, user-centric designs that elevate your brand identity.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300 group glow-card reveal delay-100">
+                        <div class="w-12 h-12 rounded-xl bg-pink-50 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <i data-lucide="coffee" class="w-6 h-6 text-pink-600"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-900 mb-2">Cafe & Bakery</h4>
+                        <p class="text-slate-500 text-sm">Appetizing layouts perfect for menus, reservations, and local SEO.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300 group glow-card reveal delay-200">
+                        <div class="w-12 h-12 rounded-xl bg-orange-50 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <i data-lucide="utensils" class="w-6 h-6 text-orange-600"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-900 mb-2">Restaurants</h4>
+                        <p class="text-slate-500 text-sm">Online ordering integration and beautiful gallery showcases.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300 group glow-card reveal delay-300">
+                        <div class="w-12 h-12 rounded-xl bg-cyan-50 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <i data-lucide="building" class="w-6 h-6 text-cyan-600"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-900 mb-2">Business/Startups</h4>
+                        <p class="text-slate-500 text-sm">Professional corporate sites built for lead generation and trust.</p>
+                    </div>
+                    <!-- Row 2 -->
+                    <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300 group glow-card reveal">
+                        <div class="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <i data-lucide="graduation-cap" class="w-6 h-6 text-blue-600"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-900 mb-2">Schools & Education</h4>
+                        <p class="text-slate-500 text-sm">Informative portals for students, parents, and faculty.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300 group glow-card reveal delay-100">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-50 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <i data-lucide="dumbbell" class="w-6 h-6 text-emerald-600"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-900 mb-2">Gyms & Salons</h4>
+                        <p class="text-slate-500 text-sm">Booking systems, class schedules, and vibrant imagery.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300 group glow-card reveal delay-200">
+                        <div class="w-12 h-12 rounded-xl bg-purple-50 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <i data-lucide="bot" class="w-6 h-6 text-purple-600"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-900 mb-2">AI Automation</h4>
+                        <p class="text-slate-500 text-sm">Chatbots and smart tools integrated right into your site.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300 group glow-card reveal delay-300">
+                        <div class="w-12 h-12 rounded-xl bg-rose-50 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <i data-lucide="search" class="w-6 h-6 text-rose-600"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-900 mb-2">SEO Optimization</h4>
+                        <p class="text-slate-500 text-sm">Technical SEO to ensure you rank high on Google searches.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= WHY CHOOSE US ================= -->
+        <section class="py-24 bg-slate-900 text-white relative overflow-hidden">
+            <!-- Background glow -->
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-indigo-600/20 rounded-full blur-[100px] pointer-events-none"></div>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="flex flex-col md:flex-row gap-12 items-center">
+                    <div class="w-full md:w-1/3 reveal">
+                        <h2 class="text-indigo-400 font-semibold tracking-wide uppercase text-sm mb-3">The VI & D Advantage</h2>
+                        <h3 class="font-display text-3xl md:text-4xl font-bold mb-6">Why partner with us?</h3>
+                        <p class="text-slate-400 text-lg mb-8">We don't just build websites; we build digital experiences engineered for performance, scale, and conversion.</p>
+                        <a href="#pricing" class="inline-flex items-center gap-2 text-indigo-400 font-semibold hover:text-indigo-300 transition-colors">
+                            View our plans <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="w-full md:w-2/3 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Feature -->
+                        <div class="glass-dark p-6 rounded-2xl reveal delay-100 flex items-start gap-4">
+                            <div class="mt-1"><i data-lucide="zap" class="w-6 h-6 text-indigo-400"></i></div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-1">Lightning Fast Delivery</h4>
+                                <p class="text-slate-400 text-sm">Sites launched in days, not months.</p>
+                            </div>
+                        </div>
+                        <div class="glass-dark p-6 rounded-2xl reveal delay-200 flex items-start gap-4">
+                            <div class="mt-1"><i data-lucide="smartphone" class="w-6 h-6 text-indigo-400"></i></div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-1">Mobile Optimized</h4>
+                                <p class="text-slate-400 text-sm">Flawless responsive design on all devices.</p>
+                            </div>
+                        </div>
+                        <div class="glass-dark p-6 rounded-2xl reveal delay-100 flex items-start gap-4">
+                            <div class="mt-1"><i data-lucide="shield-check" class="w-6 h-6 text-indigo-400"></i></div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-1">Secure Hosting</h4>
+                                <p class="text-slate-400 text-sm">Enterprise-grade security and 99.9% uptime.</p>
+                            </div>
+                        </div>
+                        <div class="glass-dark p-6 rounded-2xl reveal delay-200 flex items-start gap-4">
+                            <div class="mt-1"><i data-lucide="headphones" class="w-6 h-6 text-indigo-400"></i></div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-1">Lifetime Support</h4>
+                                <p class="text-slate-400 text-sm">We're here whenever you need updates.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PORTFOLIO SECTION ================= -->
+        <section id="portfolio" class="py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-12 reveal">
+                    <div class="max-w-2xl">
+                        <h2 class="text-indigo-600 font-semibold tracking-wide uppercase text-sm mb-3">Our Work</h2>
+                        <h3 class="font-display text-3xl md:text-4xl font-bold text-slate-900 mb-4">Selected Masterpieces</h3>
+                    </div>
+                    <button class="mt-4 md:mt-0 px-6 py-2 rounded-full border border-slate-200 text-slate-600 hover:bg-slate-50 transition-colors font-medium">
+                        View All Projects
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Project 1 -->
+                    <div class="group cursor-pointer reveal">
+                        <div class="relative overflow-hidden rounded-2xl aspect-[4/3] mb-4 mesh-1">
+                            <!-- Overlay -->
+                            <div class="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/40 transition-colors duration-300 flex items-center justify-center">
+                                <div class="bg-white/20 backdrop-blur-md border border-white/30 text-white font-semibold py-2 px-6 rounded-full opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">
+                                    Visit Website
+                                </div>
+                            </div>
+                            <!-- Mock UI element to look premium -->
+                            <div class="absolute bottom-4 right-4 bg-white/90 backdrop-blur rounded-lg p-2 shadow-lg">
+                                <i data-lucide="coffee" class="w-5 h-5 text-orange-600"></i>
+                            </div>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-900">Brew & Bites Cafe</h4>
+                        <p class="text-slate-500 text-sm mt-1">Restaurant • Menu System • Reservations</p>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div class="group cursor-pointer reveal delay-100">
+                        <div class="relative overflow-hidden rounded-2xl aspect-[4/3] mb-4 mesh-2">
+                            <div class="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/40 transition-colors duration-300 flex items-center justify-center">
+                                <div class="bg-white/20 backdrop-blur-md border border-white/30 text-white font-semibold py-2 px-6 rounded-full opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">
+                                    Visit Website
+                                </div>
+                            </div>
+                            <div class="absolute bottom-4 right-4 bg-white/90 backdrop-blur rounded-lg p-2 shadow-lg">
+                                <i data-lucide="briefcase" class="w-5 h-5 text-blue-600"></i>
+                            </div>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-900">TechFlow Startup</h4>
+                        <p class="text-slate-500 text-sm mt-1">SaaS • Landing Page • Animations</p>
+                    </div>
+
+                    <!-- Project 3 -->
+                    <div class="group cursor-pointer reveal delay-200">
+                        <div class="relative overflow-hidden rounded-2xl aspect-[4/3] mb-4 mesh-3">
+                            <div class="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/40 transition-colors duration-300 flex items-center justify-center">
+                                <div class="bg-white/20 backdrop-blur-md border border-white/30 text-white font-semibold py-2 px-6 rounded-full opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">
+                                    Visit Website
+                                </div>
+                            </div>
+                            <div class="absolute bottom-4 right-4 bg-white/90 backdrop-blur rounded-lg p-2 shadow-lg">
+                                <i data-lucide="dumbbell" class="w-5 h-5 text-purple-600"></i>
+                            </div>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-900">IronCore Gym</h4>
+                        <p class="text-slate-500 text-sm mt-1">Fitness • Memberships • Gallery</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PROCESS SECTION ================= -->
+        <section id="process" class="py-24 bg-slate-50 border-y border-slate-100">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-indigo-600 font-semibold tracking-wide uppercase text-sm mb-3 reveal">How We Work</h2>
+                <h3 class="font-display text-3xl md:text-4xl font-bold text-slate-900 mb-16 reveal">A streamlined development process</h3>
+
+                <div class="relative text-left">
+                    <!-- Vertical Line -->
+                    <div class="absolute left-[20px] md:left-1/2 top-0 bottom-0 w-0.5 bg-indigo-100 md:-translate-x-1/2"></div>
+                    
+                    <!-- Steps -->
+                    <div class="space-y-12">
+                        <!-- Step 1 -->
+                        <div class="relative flex items-center md:justify-end md:w-1/2 md:pr-12 pl-12 md:pl-0 reveal">
+                            <div class="absolute left-0 md:left-auto md:-right-[24px] w-10 h-10 rounded-full border-4 border-slate-50 bg-indigo-600 flex items-center justify-center text-white font-bold text-sm shadow-md z-10">1</div>
+                            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 w-full hover:shadow-md transition-shadow">
+                                <h4 class="font-bold text-lg text-slate-900 mb-1">Free Consultation</h4>
+                                <p class="text-slate-600 text-sm">We understand your business goals, target audience, and feature requirements.</p>
+                            </div>
+                        </div>
+                        <!-- Step 2 -->
+                        <div class="relative flex items-center md:w-1/2 md:pl-12 pl-12 md:ml-auto reveal delay-100">
+                            <div class="absolute left-0 md:-left-[24px] w-10 h-10 rounded-full border-4 border-slate-50 bg-indigo-600 flex items-center justify-center text-white font-bold text-sm shadow-md z-10">2</div>
+                            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 w-full hover:shadow-md transition-shadow">
+                                <h4 class="font-bold text-lg text-slate-900 mb-1">UI/UX Design</h4>
+                                <p class="text-slate-600 text-sm">Crafting premium, high-converting wireframes and visual designs.</p>
+                            </div>
+                        </div>
+                        <!-- Step 3 -->
+                        <div class="relative flex items-center md:justify-end md:w-1/2 md:pr-12 pl-12 md:pl-0 reveal delay-100">
+                            <div class="absolute left-0 md:left-auto md:-right-[24px] w-10 h-10 rounded-full border-4 border-slate-50 bg-indigo-600 flex items-center justify-center text-white font-bold text-sm shadow-md z-10">3</div>
+                            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 w-full hover:shadow-md transition-shadow">
+                                <h4 class="font-bold text-lg text-slate-900 mb-1">Development</h4>
+                                <p class="text-slate-600 text-sm">Building the site with modern tech stacks for speed and scalability.</p>
+                            </div>
+                        </div>
+                        <!-- Step 4 -->
+                        <div class="relative flex items-center md:w-1/2 md:pl-12 pl-12 md:ml-auto reveal delay-100">
+                            <div class="absolute left-0 md:-left-[24px] w-10 h-10 rounded-full border-4 border-slate-50 bg-indigo-600 flex items-center justify-center text-white font-bold text-sm shadow-md z-10">4</div>
+                            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 w-full hover:shadow-md transition-shadow">
+                                <h4 class="font-bold text-lg text-slate-900 mb-1">Launch & Support</h4>
+                                <p class="text-slate-600 text-sm">Rigorous testing, SEO setup, deployment, and ongoing maintenance.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TECH STACK (Marquee) ================= -->
+        <section class="py-12 bg-white overflow-hidden border-b border-slate-100">
+            <div class="max-w-7xl mx-auto px-4 text-center mb-8 reveal">
+                <p class="text-sm font-semibold text-slate-400 uppercase tracking-widest">Powered By Modern Technologies</p>
+            </div>
+            <div class="flex overflow-hidden relative w-full">
+                <div class="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-white to-transparent z-10"></div>
+                <div class="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-white to-transparent z-10"></div>
+                
+                <div class="flex animate-marquee whitespace-nowrap items-center gap-12 py-4">
+                    <!-- Repeat elements for seamless loop -->
+                    <div class="flex items-center gap-2 text-slate-700 font-bold text-xl"><i data-lucide="file-code" class="text-orange-500"></i> HTML5/CSS3</div>
+                    <div class="flex items-center gap-2 text-slate-700 font-bold text-xl"><i data-lucide="wind" class="text-cyan-500"></i> Tailwind CSS</div>
+                    <div class="flex items-center gap-2 text-slate-700 font-bold text-xl"><i data-lucide="box" class="text-yellow-500"></i> JavaScript</div>
+                    <div class="flex items-center gap-2 text-slate-700 font-bold text-xl"><i data-lucide="atom" class="text-cyan-400"></i> React</div>
+                    <div class="flex items-center gap-2 text-slate-700 font-bold text-xl"><i data-lucide="triangle" class="text-black"></i> Next.js</div>
+                    <div class="flex items-center gap-2 text-slate-700 font-bold text-xl"><i data-lucide="flame" class="text-amber-500"></i> Firebase</div>
+                    <div class="flex items-center gap-2 text-slate-700 font-bold text-xl"><i data-lucide="github" class="text-slate-800"></i> GitHub</div>
+                    
+                    <!-- Duplicated for Marquee effect -->
+                    <div class="flex items-center gap-2 text-slate-700 font-bold text-xl ml-12"><i data-lucide="file-code" class="text-orange-500"></i> HTML5/CSS3</div>
+                    <div class="flex items-center gap-2 text-slate-700 font-bold text-xl"><i data-lucide="wind" class="text-cyan-500"></i> Tailwind CSS</div>
+                    <div class="flex items-center gap-2 text-slate-700 font-bold text-xl"><i data-lucide="box" class="text-yellow-500"></i> JavaScript</div>
+                    <div class="flex items-center gap-2 text-slate-700 font-bold text-xl"><i data-lucide="atom" class="text-cyan-400"></i> React</div>
+                    <div class="flex items-center gap-2 text-slate-700 font-bold text-xl"><i data-lucide="triangle" class="text-black"></i> Next.js</div>
+                    <div class="flex items-center gap-2 text-slate-700 font-bold text-xl"><i data-lucide="flame" class="text-amber-500"></i> Firebase</div>
+                    <div class="flex items-center gap-2 text-slate-700 font-bold text-xl"><i data-lucide="github" class="text-slate-800"></i> GitHub</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PRICING SECTION ================= -->
+        <section id="pricing" class="py-24 bg-slate-50 relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                    <h2 class="text-indigo-600 font-semibold tracking-wide uppercase text-sm mb-3">Transparent Investment</h2>
+                    <h3 class="font-display text-4xl md:text-5xl font-bold text-slate-900 mb-6">Simple, predictable pricing</h3>
+                    <p class="text-slate-600 text-lg">Choose the perfect plan for your business needs. No hidden fees.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center max-w-6xl mx-auto">
+                    <!-- Starter Plan -->
+                    <div class="bg-white rounded-3xl p-8 shadow-sm border border-slate-200 reveal">
+                        <h4 class="text-xl font-bold text-slate-900 mb-2">Starter Deploy</h4>
+                        <p class="text-slate-500 text-sm mb-6">Perfect for establishing a basic online presence quickly.</p>
+                        <div class="mb-6">
+                            <span class="text-4xl font-bold text-slate-900">₹130</span>
+                            <span class="text-slate-500 font-medium"> one-time</span>
+                            <div class="text-sm font-bold text-indigo-600 mt-1">Free Template Website</div>
+                        </div>
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-center gap-3 text-slate-700"><i data-lucide="check" class="w-5 h-5 text-indigo-500"></i> Template Design</li>
+                            <li class="flex items-center gap-3 text-slate-700"><i data-lucide="check" class="w-5 h-5 text-indigo-500"></i> Standard Hosting</li>
+                            <li class="flex items-center gap-3 text-slate-700"><i data-lucide="check" class="w-5 h-5 text-indigo-500"></i> Fast Deployment Setup</li>
+                            <li class="flex items-center gap-3 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i> Custom SEO</li>
+                        </ul>
+                        <button class="w-full py-3 px-4 bg-slate-100 text-slate-900 font-semibold rounded-xl hover:bg-slate-200 transition-colors">Select Starter</button>
+                    </div>
+
+                    <!-- Premium Plan (Highlighted) -->
+                    <div class="bg-slate-900 rounded-3xl p-8 shadow-2xl shadow-indigo-500/20 border border-slate-800 relative transform md:-translate-y-4 reveal delay-100">
+                        <div class="absolute top-0 right-0 bg-gradient-to-r from-indigo-500 to-purple-500 text-white text-xs font-bold px-4 py-1.5 rounded-bl-xl rounded-tr-3xl uppercase tracking-wider">Most Popular</div>
+                        
+                        <h4 class="text-xl font-bold text-white mb-2">Premium Custom</h4>
+                        <p class="text-slate-400 text-sm mb-6">The complete professional package tailored to your brand.</p>
+                        
+                        <div class="mb-6 pb-6 border-b border-slate-700">
+                            <div class="text-4xl font-bold text-white mb-1">₹12,000</div>
+                            <div class="text-indigo-300 text-sm font-medium">Total Setup (Deploy Included)</div>
+                            
+                            <div class="mt-4 flex items-end gap-2 bg-slate-800/50 p-3 rounded-xl border border-slate-700/50">
+                                <span class="text-2xl font-bold text-white">₹799</span>
+                                <span class="text-slate-400 font-medium pb-1">/ month</span>
+                            </div>
+                        </div>
+                        
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-center gap-3 text-slate-200"><i data-lucide="check-circle-2" class="w-5 h-5 text-indigo-400"></i> Complete Custom Design</li>
+                            <li class="flex items-center gap-3 text-slate-200"><i data-lucide="check-circle-2" class="w-5 h-5 text-indigo-400"></i> Premium Hosting Included</li>
+                            <li class="flex items-center gap-3 text-slate-200"><i data-lucide="check-circle-2" class="w-5 h-5 text-indigo-400"></i> WhatsApp Integration</li>
+                            <li class="flex items-center gap-3 text-slate-200"><i data-lucide="check-circle-2" class="w-5 h-5 text-indigo-400"></i> Basic SEO Setup</li>
+                            <li class="flex items-center gap-3 text-slate-200"><i data-lucide="check-circle-2" class="w-5 h-5 text-indigo-400"></i> Ongoing Maintenance</li>
+                        </ul>
+                        <button class="w-full py-3 px-4 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold rounded-xl hover:shadow-lg hover:shadow-indigo-500/30 transition-all hover:scale-[1.02]">Subscribe Premium</button>
+                    </div>
+
+                    <!-- Business Plan -->
+                    <div class="bg-white rounded-3xl p-8 shadow-sm border border-slate-200 reveal delay-200">
+                        <h4 class="text-xl font-bold text-slate-900 mb-2">Enterprise</h4>
+                        <p class="text-slate-500 text-sm mb-6">Advanced features, web apps, and custom development.</p>
+                        <div class="mb-6">
+                            <span class="text-4xl font-bold text-slate-900">Custom</span>
+                            <div class="text-sm font-medium text-slate-500 mt-1">Contact for Quote</div>
+                        </div>
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-center gap-3 text-slate-700"><i data-lucide="check" class="w-5 h-5 text-indigo-500"></i> Everything in Premium</li>
+                            <li class="flex items-center gap-3 text-slate-700"><i data-lucide="check" class="w-5 h-5 text-indigo-500"></i> E-Commerce Setup</li>
+                            <li class="flex items-center gap-3 text-slate-700"><i data-lucide="check" class="w-5 h-5 text-indigo-500"></i> Advanced Animations</li>
+                            <li class="flex items-center gap-3 text-slate-700"><i data-lucide="check" class="w-5 h-5 text-indigo-500"></i> Custom Web Apps</li>
+                        </ul>
+                        <button class="w-full py-3 px-4 bg-slate-100 text-slate-900 font-semibold rounded-xl hover:bg-slate-200 transition-colors">Contact Sales</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TESTIMONIALS ================= -->
+        <section class="py-24 bg-white border-y border-slate-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16 reveal">
+                    <h2 class="font-display text-3xl md:text-4xl font-bold text-slate-900">Loved by Businesses</h2>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="p-8 rounded-2xl bg-slate-50 border border-slate-100 reveal">
+                        <div class="flex gap-1 text-amber-400 mb-4">
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        </div>
+                        <p class="text-slate-700 italic mb-6">"Professional team with excellent support. Our new cafe website looks stunning and the menu layout is perfect."</p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center font-bold text-indigo-600">S</div>
+                            <div>
+                                <h5 class="font-bold text-sm text-slate-900">Sarah Jenkins</h5>
+                                <p class="text-xs text-slate-500">Owner, Brew & Bites</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-8 rounded-2xl bg-slate-50 border border-slate-100 reveal delay-100">
+                        <div class="flex gap-1 text-amber-400 mb-4">
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        </div>
+                        <p class="text-slate-700 italic mb-6">"Our business grew immediately after launching the website. The SEO optimization really brought in local leads."</p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-cyan-100 flex items-center justify-center font-bold text-cyan-600">M</div>
+                            <div>
+                                <h5 class="font-bold text-sm text-slate-900">Michael Chen</h5>
+                                <p class="text-xs text-slate-500">Director, TechFlow</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-8 rounded-2xl bg-slate-50 border border-slate-100 reveal delay-200">
+                        <div class="flex gap-1 text-amber-400 mb-4">
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i><i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        </div>
+                        <p class="text-slate-700 italic mb-6">"Highly recommended. The ₹799/month maintenance plan gives me peace of mind knowing my site is always updated."</p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-rose-100 flex items-center justify-center font-bold text-rose-600">E</div>
+                            <div>
+                                <h5 class="font-bold text-sm text-slate-900">Elena Rodriguez</h5>
+                                <p class="text-xs text-slate-500">Founder, IronCore Gym</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= FAQ SECTION ================= -->
+        <section id="faq" class="py-24 bg-slate-50">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12 reveal">
+                    <h2 class="font-display text-3xl font-bold text-slate-900 mb-4">Frequently Asked Questions</h2>
+                    <p class="text-slate-600">Everything you need to know about our services and pricing.</p>
+                </div>
+
+                <div class="space-y-4 reveal delay-100">
+                    <!-- FAQ Item -->
+                    <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+                        <button class="faq-btn w-full px-6 py-4 text-left flex justify-between items-center font-bold text-slate-900 hover:text-indigo-600 transition-colors">
+                            How long does development take?
+                            <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-4 text-slate-600 text-sm">
+                            Typically, a standard premium website takes 5 to 10 days from initial design to final launch. E-commerce or custom web apps may take longer depending on complexity.
+                        </div>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+                        <button class="faq-btn w-full px-6 py-4 text-left flex justify-between items-center font-bold text-slate-900 hover:text-indigo-600 transition-colors">
+                            Is hosting included in the Premium plan?
+                            <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-4 text-slate-600 text-sm">
+                            Yes! Our ₹799/month Premium subscription includes high-performance hosting, basic SEO maintenance, and ongoing technical support.
+                        </div>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+                        <button class="faq-btn w-full px-6 py-4 text-left flex justify-between items-center font-bold text-slate-900 hover:text-indigo-600 transition-colors">
+                            Can I use my own domain name?
+                            <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-4 text-slate-600 text-sm">
+                            Absolutely. We can connect your existing domain or help you purchase a new one. We handle all the DNS configuration for you.
+                        </div>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+                        <button class="faq-btn w-full px-6 py-4 text-left flex justify-between items-center font-bold text-slate-900 hover:text-indigo-600 transition-colors">
+                            Can I update my website later?
+                            <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-4 text-slate-600 text-sm">
+                            Yes, our premium plans include ongoing support, and we can set up a simple CMS (Content Management System) if you prefer to make text/image edits yourself.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= CONTACT SECTION ================= -->
+        <section id="contact" class="py-24 bg-white relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-slate-900 rounded-3xl overflow-hidden shadow-2xl reveal relative">
+                    <!-- Abstract art in contact box -->
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-indigo-500 rounded-full mix-blend-screen filter blur-3xl opacity-30 pointer-events-none"></div>
+                    <div class="absolute bottom-0 left-0 w-64 h-64 bg-cyan-500 rounded-full mix-blend-screen filter blur-3xl opacity-20 pointer-events-none"></div>
+
+                    <div class="grid lg:grid-cols-2 relative z-10">
+                        <!-- Contact Info -->
+                        <div class="p-10 lg:p-16 flex flex-col justify-between">
+                            <div>
+                                <h2 class="font-display text-3xl md:text-4xl font-bold text-white mb-4">Let's build something extraordinary.</h2>
+                                <p class="text-slate-400 mb-8 text-lg">Book a free consultation or drop us a message. We usually reply within a few hours.</p>
+                                
+                                <div class="space-y-6">
+                                    <div class="flex items-center gap-4 text-slate-300">
+                                        <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center"><i data-lucide="mail" class="w-5 h-5 text-indigo-400"></i></div>
+                                        <div>
+                                            <div class="text-xs text-slate-500 uppercase tracking-wider font-bold">Email</div>
+                                            <div class="font-medium">hello@vidtech.com</div>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-4 text-slate-300">
+                                        <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center"><i data-lucide="phone" class="w-5 h-5 text-indigo-400"></i></div>
+                                        <div>
+                                            <div class="text-xs text-slate-500 uppercase tracking-wider font-bold">Phone / WhatsApp</div>
+                                            <div class="font-medium">+91 98765 43210</div>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-4 text-slate-300">
+                                        <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center"><i data-lucide="map-pin" class="w-5 h-5 text-indigo-400"></i></div>
+                                        <div>
+                                            <div class="text-xs text-slate-500 uppercase tracking-wider font-bold">Location</div>
+                                            <div class="font-medium">Global / Remote First</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Form -->
+                        <div class="p-10 lg:p-16 bg-white/5 backdrop-blur-sm border-l border-white/10">
+                            <form onsubmit="event.preventDefault();" class="space-y-4">
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div class="space-y-1">
+                                        <label class="text-xs font-bold text-slate-400 uppercase tracking-wide">Name</label>
+                                        <input type="text" class="w-full bg-slate-800/50 border border-slate-700 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-colors" placeholder="John Doe">
+                                    </div>
+                                    <div class="space-y-1">
+                                        <label class="text-xs font-bold text-slate-400 uppercase tracking-wide">Email</label>
+                                        <input type="email" class="w-full bg-slate-800/50 border border-slate-700 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-colors" placeholder="john@company.com">
+                                    </div>
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="text-xs font-bold text-slate-400 uppercase tracking-wide">Business Name</label>
+                                    <input type="text" class="w-full bg-slate-800/50 border border-slate-700 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-colors" placeholder="Your Company">
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="text-xs font-bold text-slate-400 uppercase tracking-wide">Message</label>
+                                    <textarea rows="4" class="w-full bg-slate-800/50 border border-slate-700 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-colors" placeholder="Tell us about your project..."></textarea>
+                                </div>
+                                <div class="pt-2">
+                                    <button class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl px-4 py-4 transition-colors flex justify-center items-center gap-2">
+                                        Send Message <i data-lucide="send" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-slate-950 text-slate-400 py-16 border-t border-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="md:col-span-1">
+                    <a href="#" class="flex items-center gap-2 mb-4">
+                        <div class="bg-indigo-600 p-2 rounded-xl shadow-md">
+                            <i data-lucide="code-2" class="w-5 h-5 text-white"></i>
+                        </div>
+                        <span class="font-display font-bold text-xl tracking-tight text-white">VI & D Tech</span>
+                    </a>
+                    <p class="text-sm leading-relaxed mb-6">Building stunning, high-performance websites that grow your business. Professional AI-powered development.</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-900 flex items-center justify-center hover:bg-indigo-600 hover:text-white transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-900 flex items-center justify-center hover:bg-indigo-600 hover:text-white transition-colors"><i data-lucide="github" class="w-5 h-5"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-900 flex items-center justify-center hover:bg-indigo-600 hover:text-white transition-colors"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-4 uppercase tracking-wider text-sm">Services</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-indigo-400 transition-colors">Website Design</a></li>
+                        <li><a href="#" class="hover:text-indigo-400 transition-colors">Business Websites</a></li>
+                        <li><a href="#" class="hover:text-indigo-400 transition-colors">E-Commerce</a></li>
+                        <li><a href="#" class="hover:text-indigo-400 transition-colors">SEO Optimization</a></li>
+                        <li><a href="#" class="hover:text-indigo-400 transition-colors">AI Automation</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-4 uppercase tracking-wider text-sm">Company</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#portfolio" class="hover:text-indigo-400 transition-colors">Portfolio</a></li>
+                        <li><a href="#process" class="hover:text-indigo-400 transition-colors">Process</a></li>
+                        <li><a href="#pricing" class="hover:text-indigo-400 transition-colors">Pricing</a></li>
+                        <li><a href="#contact" class="hover:text-indigo-400 transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-4 uppercase tracking-wider text-sm">Legal</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-indigo-400 transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-indigo-400 transition-colors">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-indigo-400 transition-colors">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-slate-900 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
+                <p>&copy; <span id="year"></span> VI and D Technologies. All rights reserved.</p>
+                <div class="flex items-center gap-2">
+                    <span>Designed with</span> <i data-lucide="heart" class="w-4 h-4 text-rose-500 fill-current"></i> <span>in India</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="#" class="fixed bottom-6 right-6 w-14 h-14 bg-green-500 text-white rounded-full flex items-center justify-center shadow-lg shadow-green-500/30 hover:bg-green-600 hover:scale-110 transition-all z-50 group">
+        <i data-lucide="message-circle" class="w-7 h-7"></i>
+        <span class="absolute right-full mr-4 bg-slate-900 text-white text-xs font-bold py-1.5 px-3 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap">Chat on WhatsApp</span>
+    </a>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="fixed bottom-24 right-6 w-10 h-10 bg-slate-900/80 backdrop-blur-sm text-white rounded-full flex items-center justify-center shadow-lg opacity-0 pointer-events-none transition-all duration-300 hover:bg-indigo-600 z-40 translate-y-4">
+        <i data-lucide="arrow-up" class="w-5 h-5"></i>
+    </button>
+
+    <!-- JavaScript Interactions -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Set Current Year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Close mobile menu on link click
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Scroll Progress Bar & Navbar background & Back to Top
+        const progressBar = document.getElementById('scrollProgress');
+        const navbar = document.getElementById('navbar');
+        const backToTop = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            // Progress bar
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            progressBar.style.width = scrolled + "%";
+
+            // Navbar style
+            if (winScroll > 50) {
+                navbar.classList.add('py-2');
+                navbar.classList.remove('py-4');
+                navbar.firstElementChild.firstElementChild.classList.add('bg-white/80', 'backdrop-blur-md');
+                navbar.firstElementChild.firstElementChild.classList.remove('glass');
+            } else {
+                navbar.classList.add('py-4');
+                navbar.classList.remove('py-2');
+                navbar.firstElementChild.firstElementChild.classList.add('glass');
+                navbar.firstElementChild.firstElementChild.classList.remove('bg-white/80', 'backdrop-blur-md');
+            }
+
+            // Back to top button
+            if (winScroll > 500) {
+                backToTop.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+            } else {
+                backToTop.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+            }
+        });
+
+        // Back to Top Click
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Scroll Reveal Animation (Intersection Observer)
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    
+                    // Trigger number counters if present
+                    const counters = entry.target.querySelectorAll('.counter');
+                    if (counters.length > 0) {
+                        counters.forEach(counter => {
+                            if (!counter.classList.contains('counted')) {
+                                counter.classList.add('counted');
+                                const target = +counter.getAttribute('data-target');
+                                const duration = 2000; // ms
+                                const increment = target / (duration / 16); // 60fps
+                                let current = 0;
+                                
+                                const updateCounter = () => {
+                                    current += increment;
+                                    if (current < target) {
+                                        counter.innerText = Math.ceil(current);
+                                        requestAnimationFrame(updateCounter);
+                                    } else {
+                                        counter.innerText = target;
+                                    }
+                                };
+                                updateCounter();
+                            }
+                        });
+                    }
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // FAQ Accordion
+        document.querySelectorAll('.faq-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                const content = button.nextElementSibling;
+                const icon = button.querySelector('i');
+                
+                // Toggle current
+                content.classList.toggle('hidden');
+                icon.classList.toggle('rotate-180');
+            });
+        });
+    </script>
+</body>
+</html>
